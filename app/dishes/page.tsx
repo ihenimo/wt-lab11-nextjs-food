@@ -1,9 +1,7 @@
 import DishCard from "../components/DishCard";
 import Link from "next/link";
 import pool from "@/db"; 
-
-// Говорим Next.js: "Не трогай эту страницу при сборке, рендери её только когда пользователь зайдет"
-export const dynamic = "force-dynamic"; 
+import { connection } from "next/server"; // <--- ДОБАВИТЬ ИМПОРТ
 
 type Dish = {
   Id: number;
@@ -12,6 +10,7 @@ type Dish = {
 };
 
 async function getDishes(): Promise<Dish[]> {
+  await connection(); // <--- ДОБАВИТЬ ЭТО: говорим Next.js ждать запроса пользователя
   const result = await pool.query('SELECT * FROM "Dishes" ORDER BY "Id"');
   return result.rows;
 }
