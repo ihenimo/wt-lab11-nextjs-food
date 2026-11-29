@@ -1,10 +1,12 @@
-const dishes = [
-  { id: 1, name: "Пицца Маргарита", price: 450 },
-  { id: 2, name: "Бургер Классический", price: 320 },
-  { id: 3, name: "Салат Цезарь", price: 280 },
-  { id: 4, name: "Картофель фри", price: 150 },
-];
+import pool from "../../../db";
 
 export async function GET() {
-  return Response.json(dishes);
+  try {
+    // @ts-ignore
+    const result = await pool.query('SELECT * FROM "Dishes" ORDER BY "Id"');
+    return Response.json(result.rows);
+  } catch (error: any) {
+    console.error("Ошибка базы:", error);
+    return Response.json({ error: "Ошибка подключения" }, { status: 500 });
+  }
 }
