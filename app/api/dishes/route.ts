@@ -1,9 +1,8 @@
 import pool from "../../../db";
-import { connection } from "next/server"; // <--- ДОБАВИТЬ ИМПОРТ
+
+export const dynamic = "force-dynamic"; // теперь можно
 
 export async function GET() {
-  await connection(); // <--- ДОБАВИТЬ ЭТО
-  
   try {
     // @ts-ignore
     const result = await pool.query('SELECT * FROM "Dishes" ORDER BY "Id"');
