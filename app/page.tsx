@@ -13,6 +13,9 @@ export default function Home() {
           <li>
             <Link href="/dishes">Меню блюд</Link>
           </li>
+          <li>
+  <Link href="/contacts">Контакты</Link>
+</li>
         </ul>
       </nav>
     </main>
