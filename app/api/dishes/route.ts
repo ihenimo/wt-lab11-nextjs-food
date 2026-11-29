@@ -1,5 +1,7 @@
 import pool from "../../../db";
 
+export const dynamic = "force-dynamic"; // <--- ДОБАВИТЬ ЭТО
+
 export async function GET() {
   try {
     // @ts-ignore
