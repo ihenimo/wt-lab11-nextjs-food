@@ -7,9 +7,7 @@ type Dish = {
 };
 
 async function getDishes(): Promise<Dish[]> {
-  const response = await fetch("http://localhost:3000/api/dishes", {
-    cache: "no-store",
-  });
+  const response = await fetch("http://localhost:3000/api/dishes");
   return response.json();
 }
 
